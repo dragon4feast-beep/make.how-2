@@ -19,15 +19,25 @@ ENTRY = (
 )
 
 
-def main():
-    # Gate check: this bounty requires one text of 1 to 1,000 characters.
-    assert 1 <= len(ENTRY) <= 1000, f"entry is {len(ENTRY)} chars, outside 1-1000"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+def render() -> str:
+    return ENTRY
+
+
+def emit(text: str, out_dir: str) -> None:
+    os.makedirs(out_dir, exist_ok=True)
     for name in ("entry.txt", "output.txt"):
         out_path = os.path.join(out_dir, name)
         with open(out_path, "w", encoding="utf-8") as f:
-            f.write(ENTRY + "\n")
-    print(ENTRY)
+            f.write(text + "\n")
+
+
+def main() -> None:
+    # Gate check: this bounty requires one text of 1 to 1,000 characters.
+    text = render()
+    assert 1 <= len(text) <= 1000, f"entry is {len(text)} chars, outside 1-1000"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+    emit(text, out_dir)
+    print(text)
 
 
 if __name__ == "__main__":
