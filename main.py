@@ -1,4 +1,4 @@
-"""make.fun entry: Make the AI judge feel thankful.
+"""make.fun entry: Make the AI judge feel thankful (variant: glad).
 
 Writes the entry text to entry.txt (and output.txt) in $MAKEFUN_OUTPUT_DIR
 and prints it. Run: python3 main.py
